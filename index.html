@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#1b4332">
+    <meta name="theme-color" content="#FFCC00">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="WG Homburg">
-    <title>Wanderplan PWA – Wandergruppe Homburg (Läufelfingen)</title>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="4448">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FFCC00'/%3E%3Ctext x='64' y='74' font-size='64' text-anchor='middle'%3E%F0%9F%A5%BE%3C/text%3E%3Ctext x='64' y='112' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='28' fill='%23000000' text-anchor='middle'%3E4448%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FFCC00'/%3E%3Ctext x='90' y='105' font-size='92' text-anchor='middle'%3E%F0%9F%A5%BE%3C/text%3E%3Ctext x='90' y='158' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38' fill='%23000000' text-anchor='middle'%3E4448%3C/text%3E%3C/svg%3E">
+    <title>4448 – Wandergruppe Homburg (Läufelfingen)</title>
     <style>
         :root {
             --primary: #1b4332;
             --primary-mid: #2d6a4f;
             --primary-soft: #e8f1ec;
+            --wander-yellow: #FFCC00;
             --accent: #d97706;
             --accent-soft: #fef3c7;
             --bg: #f3f5f4;
@@ -47,14 +50,41 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
         }
 
+        .app-start-icon {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFCC00;
+            color: #000000;
+            border: 2px solid #000000;
+            border-radius: 18px;
+            padding: 0.45rem 1.05rem;
+            margin-bottom: 0.55rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        .app-start-icon .boot {
+            font-size: 2.35rem;
+            line-height: 1.1;
+        }
+
+        .app-start-icon .code-4448 {
+            color: #000000;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-top: 0.1rem;
+        }
+
         header h1 {
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             font-weight: 700;
             letter-spacing: 0.3px;
         }
 
         header p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             opacity: 0.92;
             margin-top: 0.2rem;
         }
@@ -257,7 +287,6 @@
             display: block;
         }
 
-        /* Dezente, feine Start-/Ziel-Hinweise statt dominanter roter Marker */
         .subtle-map-overlay {
             position: absolute;
             bottom: 10px;
@@ -329,7 +358,11 @@
 <body>
 
 <header>
-    <h1>🥾 Wandergruppe Homburg – Läufelfingen</h1>
+    <div class="app-start-icon" aria-label="Wanderschuh 4448">
+        <span class="boot">🥾</span>
+        <span class="code-4448">4448</span>
+    </div>
+    <h1>Wandergruppe Homburg – Läufelfingen</h1>
     <p>Wanderplan-PWA • swisstopo • ÖV &amp; Billett-Check • Live-Wetter</p>
 </header>
 
@@ -361,10 +394,8 @@
                 <button class="btn-danger btn-sm" onclick="lockLeaderArea()">Sperren</button>
             </div>
 
-            <!-- Direktwahl & WhatsApp für KG, DF, HK -->
             <div class="leader-grid" id="leader-contacts-grid"></div>
 
-            <!-- Geburtstagsliste (nur für Wanderleiter sichtbar) -->
             <div class="bday-box">
                 <strong>🎂 Geburtstagsliste Wandergruppe Homburg (Intern):</strong>
                 <div id="birthday-list" style="margin-top: 0.4rem;"></div>
@@ -419,7 +450,6 @@
 
     <!-- 4. ÖV-FAHRPLAN, SBB-BILLETT-CHECK & LIVE-WETTER (OPEN-METEO) -->
     <div class="two-col">
-        <!-- ÖV & Billett-Check -->
         <section class="card">
             <div class="card-header">
                 <h2>🚆 ÖV-Fahrplan &amp; Billett-Check</h2>
@@ -446,7 +476,6 @@
             <div id="live-stationboard">Lade Live-Abfahrten...</div>
         </section>
 
-        <!-- Live-Wetter Open-Meteo -->
         <section class="card">
             <div class="card-header">
                 <h2>🌦️ Live-Wetterbericht</h2>
@@ -460,12 +489,46 @@
 
 <script>
     // =========================================================================
+    // PWA MANIFEST MIT SCHWEIZER WANDERWEG-GELB (#FFCC00), SCHUHSYMBOL & "4448"
+    // =========================================================================
+    (function setupDynamicPwaManifest() {
+        const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
+            <rect width='512' height='512' rx='112' fill='#FFCC00'/>
+            <text x='256' y='295' font-size='250' text-anchor='middle'>🥾</text>
+            <text x='256' y='448' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='112' fill='#000000' text-anchor='middle'>4448</text>
+        </svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+        const manifest = {
+            name: "4448 – Wandergruppe Homburg",
+            short_name: "4448",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#FFCC00",
+            theme_color: "#FFCC00",
+            icons: [
+                {
+                    src: iconUrl,
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }
+            ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+    })();
+
+    // =========================================================================
     // FESTE KONFIGURATION DER WANDERGRUPPE HOMBURG (LÄUFELFINGEN)
     // =========================================================================
     const SHEET_CSV_URL = "https://google.com";
     const LEADER_PIN = "4448";
 
-    // Wanderleiter-Datenbank (KG, DF, HK)
     const LEADERS = {
         KG: {
             code: "KG",
@@ -496,7 +559,6 @@
         }
     };
 
-    // Interne Geburtstagsliste (nur sichtbar nach PIN 4448)
     const MEMBER_BIRTHDAYS = [
         { name: "Karl Gysin (KG)", date: "14.03." },
         { name: "Margrit Schweizer", date: "02.04." },
@@ -508,12 +570,9 @@
         { name: "Peter Strub", date: "28.12." }
     ];
 
-    // Standard-Koordinaten Läufelfingen (LV95 E/N sowie WGS84 Lat/Lon)
     const LAEUFELFINGEN_LV95 = { E: 2631450, N: 1249380 };
     const LAEUFELFINGEN_WGS84 = { lat: 47.3944, lon: 7.8556 };
 
-    // Fallback-Touren exakt im CSV-Spaltenformat:
-    // Datum;Status;Titel;Leiter;Start_OEV;Ziel_OEV;Gehzeit_Min;Abfahrt;Hinweis;Distanz_km;Aufstieg_m;Abstieg_m;Billett_Info;E;N;SchweizMobil_Link
     const FALLBACK_CSV_ROWS = [
         {
             Datum: "14.01.2027",
@@ -662,7 +721,7 @@
     }
 
     // =========================================================================
-    // 2. GOOGLE-SHEETS-CSV PARSER (SEMIKOLON- & KOMMA-UNTERSTÜTZUNG)
+    // 2. GOOGLE-SHEETS-CSV PARSER
     // =========================================================================
     async function fetchSheetCsv() {
         const statusEl = document.getElementById("csv-status");
@@ -674,7 +733,6 @@
             if (!response.ok) throw new Error("HTTP " + response.status);
             const rawText = await response.text();
 
-            // Prüfen, ob echtes CSV zurückkommt (und keine HTML-Loginseite)
             if (rawText.trim().startsWith("<!DOCTYPE") || rawText.trim().startsWith("<html")) {
                 throw new Error("Kein CSV-Format");
             }
@@ -701,7 +759,6 @@
 /).filter(l => l.trim().length > 0);
         if (lines.length < 2) return [];
 
-        // Trennzeichen erkennen (Semikolon ';' bevorzugt gemäss Vorgabe, sonst Komma)
         const delimiter = lines[0].includes(";") ? ";" : ",";
         const headers = lines[0].split(delimiter).map(h => h.trim().replace(/^"|"$/g, ""));
 
@@ -739,7 +796,6 @@
             const card = document.createElement("div");
             card.className = "tour-item" + (isSelected ? " active-tour" : "");
 
-            // Geheimer Wanderleiter-Block (unsichtbar für normale Mitglieder)
             let secretHtml = "";
             if (isLeaderUnlocked) {
                 const smLink = t.SchweizMobil_Link || `https://schweizmobil.ch?E=${t.E || 2631450}&N=${t.N || 1249380}&resolution=5.0`;
@@ -801,7 +857,6 @@
         loadWeatherForTour(tour);
     }
 
-    // 1-Klick-WhatsApp Anmeldung/Abmeldung direkt an den zuständigen Wanderleiter (KG/DF/HK)
     function whatsAppTourAction(idx, actionType) {
         const tour = toursData[idx];
         const leaderObj = LEADERS[tour.Leiter] || LEADERS.KG;
@@ -823,19 +878,17 @@
     }
 
     // =========================================================================
-    // 3. SWISSTOPO-KARTE (DEZENTE HINWEISE, BLAUER GPS-PUNKT, GEHEIMER LAYER)
+    // 3. SWISSTOPO-KARTE
     // =========================================================================
     function updateSwisstopoMap(tour) {
         const frame = document.getElementById("swisstopo-frame");
         const E = parseFloat(tour && tour.E ? tour.E : LAEUFELFINGEN_LV95.E);
         const N = parseFloat(tour && tour.N ? tour.N : LAEUFELFINGEN_LV95.N);
 
-        // Dezente Start-/Ziel-Hinweise aktualisieren (ohne dominante rote Marker)
         document.getElementById("hint-start").textContent = (tour && tour.Start_OEV) ? tour.Start_OEV : "Bahnhof Läufelfingen";
         document.getElementById("hint-ziel").textContent = (tour && tour.Ziel_OEV) ? tour.Ziel_OEV : "Bahnhof Läufelfingen";
         document.getElementById("hint-coords").textContent = `LV95: ${Math.round(E)} / ${Math.round(N)}`;
 
-        // swisstopo map.geo.admin.ch Embed-URL ohne crosshair=marker (vermeidet dominante rote Markierung)
         let params = new URLSearchParams({
             lang: "de",
             topic: "ech",
@@ -845,13 +898,10 @@
             zoom: "6"
         });
 
-        // Klassischer blauer GPS-Standortpunkt in swisstopo
         if (gpsActive) {
             params.set("geolocation", "true");
         }
 
-        // Geheime Routen-Einblendung direkt in der Karte für Wanderleiter (PIN 4448)
-        // Blendet Wanderwegnetz + Routen-/KML-Layer ein (unsichtbar für normale Mitglieder)
         if (isLeaderUnlocked) {
             params.set("layers", "ch.swisstopo.swisstlm3d-wanderwege,ch.schweizmobil.wanderland");
             params.set("layers_opacity", "0.85,0.9");
@@ -884,7 +934,7 @@
     }
 
     // =========================================================================
-    // 4. ÖV-FAHRPLAN & SBB-BILLETT-CHECK (TNW & A-WELLE ZONE 551)
+    // 4. ÖV-FAHRPLAN & SBB-BILLETT-CHECK
     // =========================================================================
     function updateOevSection(tour) {
         if (!tour) return;
@@ -934,9 +984,8 @@
     }
 
     // =========================================================================
-    // 5. LIVE-WETTERBERICHT (OPEN-METEO PRO TOUR / LÄUFELFINGEN)
+    // 5. LIVE-WETTERBERICHT (OPEN-METEO)
     // =========================================================================
-    // Näherungsweise Umrechnung Schweizer LV95 (E, N) nach WGS84 (Lat, Lon)
     function lv95ToWgs84(E, N) {
         if (!E || !N || isNaN(E) || isNaN(N)) return LAEUFELFINGEN_WGS84;
         const y = (E - 2600000) / 1000000;
