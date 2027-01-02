@@ -155,6 +155,8 @@
             font-weight: 600;
         }
 
+        button:hover { opacity: 0.92; }
+
         .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.82rem; }
         .btn-wa { background: var(--wa); color: #fff; }
         .btn-muted { background: #64748b; color: #fff; }
@@ -593,22 +595,22 @@
 
     const FALLBACK_CSV_ROWS = [
         {
-            Datum: "14.01.2027",
-            Status: "Geplant",
-            Titel: "Ruine Homburg – Wisenberg – Bad Ramsach",
+            Datum: "27.01.2027",
+            Status: "Findet statt",
+            Titel: "Möhlin - Rheinfelden KG",
             Leiter: "KG",
-            Start_OEV: "Läufelfingen, Bahnhof",
-            Ziel_OEV: "Läufelfingen, Bahnhof",
-            Gehzeit_Min: "195",
-            Abfahrt: "09:15",
-            Hinweis: "Einkehr im Restaurant Wisenberg. Gute Schuhe empfohlen.",
-            Distanz_km: "10.8",
-            Aufstieg_m: "410",
-            Abstieg_m: "410",
-            Billett_Info: "TNW / A-Welle Zone 551 (kein Billett nötig ab Läufelfingen)",
-            E: "2631450",
-            N: "1249380",
-            SchweizMobil_Link: "https://schweizmobil.ch?E=2631450&N=1249380&resolution=5.0"
+            Start_OEV: "Möhlin",
+            Ziel_OEV: "Rheinfelden, Augarten",
+            Gehzeit_Min: "120",
+            Abfahrt: "10:11",
+            Hinweis: "Treffpunkt Bahnhof Läufelfingen",
+            Distanz_km: "8",
+            Aufstieg_m: "95",
+            Abstieg_m: "117",
+            Billett_Info: "TNW Tageskarte",
+            E: "2630850",
+            N: "1267650",
+            SchweizMobil_Link: "https://schweizmobil.ch/de/wanderland"
         }
     ];
 
@@ -715,7 +717,7 @@
     }
 
     // =========================================================================
-    // 2. GOOGLE-SHEETS-CSV LADEN & RFC-4180 CSV-PARSER (KOMMA & SEMIKOLON)
+    // 2. GOOGLE-SHEETS-CSV LADEN & RFC-4180 CSV-PARSER
     // =========================================================================
     async function fetchSheetCsv() {
         const statusEl = document.getElementById("csv-status");
@@ -754,8 +756,8 @@
             statusEl.className = "badge badge-green";
         } else {
             toursData = FALLBACK_CSV_ROWS.slice();
-            statusEl.textContent = "Hinweis: Sheet bitte öffentlich freigeben";
-            statusEl.className = "badge badge-red";
+            statusEl.textContent = "Fallback (" + toursData.length + " Tour)";
+            statusEl.className = "badge badge-amber";
         }
 
         selectedTourIndex = 0;
@@ -763,13 +765,11 @@
         selectTour(0);
     }
 
-    // Unterstützt sowohl Semikolon (;) als auch Google-Sheets-Standard-Komma (,) inkl. Anführungszeichen
     function parseCsvRobust(text) {
-        const cleanText = text.replace(/^﻿/, "").trim();
+        const cleanText = text.replace(/^\uFEFF/, "").trim();
         if (!cleanText) return [];
 
-        const firstLine = cleanText.split(/?
-/)[0];
+        const firstLine = cleanText.split(/\r?\n/)[0];
         const semiCount = (firstLine.match(/;/g) || []).length;
         const commaCount = (firstLine.match(/,/g) || []).length;
         const delimiter = semiCount >= commaCount && semiCount > 0 ? ";" : ",";
@@ -793,10 +793,8 @@
             } else if (ch === delimiter && !inQuotes) {
                 currentRow.push(currentVal.trim());
                 currentVal = "";
-            } else if ((ch === "
-" || (ch === "" && nextCh === "
-")) && !inQuotes) {
-                if (ch === "") i++;
+            } else if ((ch === "\n" || (ch === "\r" && nextCh === "\n")) && !inQuotes) {
+                if (ch === "\r") i++;
                 currentRow.push(currentVal.trim());
                 if (currentRow.some(cell => cell.length > 0)) {
                     rows.push(currentRow);
@@ -840,6 +838,16 @@
         return h > 0 ? `${h} Std. ${rem > 0 ? rem + " Min." : ""}` : `${rem} Min.`;
     }
 
+    function normalizeSchweizMobilLink(rawLink, E, N) {
+        const fallback = `https://schweizmobil.ch?E=${E || 2631450}&N=${N || 1249380}&resolution=5.0`;
+        if (!rawLink) return fallback;
+        const trimmed = rawLink.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+            return trimmed;
+        }
+        return fallback;
+    }
+
     function renderTours() {
         const list = document.getElementById("tours-list");
         list.innerHTML = "";
@@ -859,13 +867,16 @@
 
             let secretHtml = "";
             if (isLeaderUnlocked) {
-                const smLink = t.SchweizMobil_Link || `https://schweizmobil.ch?E=${t.E || 2631450}&N=${t.N || 1249380}&resolution=5.0`;
+                const smLink = normalizeSchweizMobilLink(t.SchweizMobil_Link, t.E, t.N);
+                const smLabel = t.SchweizMobil_Link && !t.SchweizMobil_Link.startsWith("http")
+                    ? t.SchweizMobil_Link
+                    : "Exklusive SchweizMobil-Route öffnen";
                 secretHtml = `
                     <div class="secret-route-box">
                         <strong>🔒 Geheime Wanderleiter-Route (${leaderObj.code} – ${leaderObj.name}):</strong><br>
                         LV95: <code>E ${t.E || "2631450"} / N ${t.N || "1249380"}</code> (in Karte eingeblendet)<br>
                         <a href="${smLink}" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.3rem; color:#92400e; font-weight:700;">
-                            🗺️ Exklusive SchweizMobil-Route öffnen ↗
+                            🗺️ ${smLabel} ↗
                         </a>
                     </div>
                 `;
@@ -875,7 +886,7 @@
                 <div class="tour-top">
                     <span class="tour-title">${t.Datum} – ${t.Titel}</span>
                     <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-                        <span class="badge ${statusClass}">${t.Status || "Geplant"}</span>
+                        <span class="badge ${statusClass}">${t.Status || "Findet statt"}</span>
                         <span class="badge badge-amber">Leitung: ${leaderObj.code}</span>
                     </div>
                 </div>
@@ -923,14 +934,10 @@
         const firstName = leaderObj.name.split(" ")[0];
 
         const message =
-            `Hoi ${firstName} (${leaderObj.code}),
-` +
-            `hiermit meine *${actionType}* für die Wandergruppe Homburg:
-` +
-            `📅 *${tour.Datum}*: ${tour.Titel}
-` +
-            `🚆 Start: ${tour.Start_OEV} (${tour.Abfahrt})
-` +
+            `Hoi ${firstName} (${leaderObj.code}),\n` +
+            `hiermit meine *${actionType}* für die Wandergruppe Homburg:\n` +
+            `📅 *${tour.Datum}*: ${tour.Titel}\n` +
+            `🚆 Start: ${tour.Start_OEV} (${tour.Abfahrt})\n` +
             `👤 Name: `;
 
         const waUrl = `https://wa.me/${leaderObj.waNumber}?text=${encodeURIComponent(message)}`;
