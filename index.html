@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#FFCC00">
+    <meta name="theme-color" content="#1b4332">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="4448">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FFCC00'/%3E%3Ctext x='64' y='74' font-size='64' text-anchor='middle'%3E%F0%9F%A5%BE%3C/text%3E%3Ctext x='64' y='112' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='28' fill='%23000000' text-anchor='middle'%3E4448%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FFCC00'/%3E%3Ctext x='90' y='105' font-size='92' text-anchor='middle'%3E%F0%9F%A5%BE%3C/text%3E%3Ctext x='90' y='158' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='38' fill='%23000000' text-anchor='middle'%3E4448%3C/text%3E%3C/svg%3E">
-    <title>4448 – Wandergruppe Homburg (Läufelfingen)</title>
+    <link rel="icon" id="dynamic-favicon" type="image/png" href="">
+    <link rel="apple-touch-icon" id="dynamic-apple-icon" href="">
+    <title>4448</title>
     <style>
         :root {
             --primary: #1b4332;
@@ -38,16 +38,19 @@
         body {
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
-            padding-bottom: 4rem;
+            line-height: 1.45;
+            padding-bottom: 3rem;
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+            background: var(--primary);
             color: #fff;
-            padding: 1.35rem 1rem;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
         }
 
         .app-start-icon {
@@ -57,52 +60,55 @@
             justify-content: center;
             background-color: #FFCC00;
             color: #000000;
-            border: 2px solid #000000;
-            border-radius: 18px;
-            padding: 0.45rem 1.05rem;
-            margin-bottom: 0.55rem;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            border-radius: 10px;
+            padding: 0.2rem 0.5rem;
+            flex-shrink: 0;
         }
 
         .app-start-icon .boot {
-            font-size: 2.35rem;
-            line-height: 1.1;
+            font-size: 1.25rem;
+            line-height: 1;
         }
 
         .app-start-icon .code-4448 {
             color: #000000;
-            font-size: 1.15rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-top: 0.1rem;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-top: 1px;
         }
 
-        header h1 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
+        .header-text {
+            text-align: left;
         }
 
-        header p {
-            font-size: 0.88rem;
-            opacity: 0.92;
-            margin-top: 0.2rem;
+        .header-text h1 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .header-text p {
+            font-size: 0.78rem;
+            opacity: 0.88;
         }
 
         .container {
             max-width: 960px;
-            margin: 1.25rem auto;
-            padding: 0 0.9rem;
+            margin: 0.9rem auto;
+            padding: 0 0.85rem;
             display: grid;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         .card {
             background: var(--card);
             border-radius: 12px;
-            padding: 1.15rem;
+            padding: 1rem;
             border: 1px solid var(--border);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
         }
 
         .card-header {
@@ -111,22 +117,22 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem;
-            border-bottom: 2px solid var(--bg);
-            padding-bottom: 0.55rem;
-            margin-bottom: 0.9rem;
+            border-bottom: 1px solid var(--bg);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
         }
 
         .card-header h2 {
-            font-size: 1.12rem;
+            font-size: 1.05rem;
             color: var(--primary);
         }
 
         .badge {
             display: inline-block;
-            padding: 0.18rem 0.6rem;
+            padding: 0.16rem 0.55rem;
             border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.76rem;
+            font-weight: 600;
         }
 
         .badge-green { background: var(--primary-soft); color: var(--primary); }
@@ -135,7 +141,7 @@
         .badge-blue { background: #dbeafe; color: #1e40af; }
 
         input, select, button {
-            padding: 0.5rem 0.8rem;
+            padding: 0.5rem 0.75rem;
             border-radius: 8px;
             border: 1px solid #cbd5e1;
             font-size: 0.92rem;
@@ -147,11 +153,7 @@
             border: none;
             cursor: pointer;
             font-weight: 600;
-            transition: opacity 0.15s, transform 0.05s;
         }
-
-        button:hover { opacity: 0.92; }
-        button:active { transform: scale(0.99); }
 
         .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.82rem; }
         .btn-wa { background: var(--wa); color: #fff; }
@@ -168,52 +170,49 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.6rem;
             background: var(--primary-soft);
-            padding: 0.75rem;
+            padding: 0.7rem;
             border-radius: 8px;
         }
 
         .leader-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 0.8rem;
-            margin-top: 0.85rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.8rem;
         }
 
         .leader-card {
             background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 0.75rem;
-            font-size: 0.88rem;
+            padding: 0.7rem;
+            font-size: 0.86rem;
         }
-
-        .leader-card strong { color: var(--primary); font-size: 0.95rem; }
 
         .leader-card-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 0.4rem;
-            margin-top: 0.5rem;
+            margin-top: 0.45rem;
         }
 
         .bday-box {
-            margin-top: 0.85rem;
+            margin-top: 0.8rem;
             background: #fffbeb;
             border: 1px solid #fde68a;
             border-radius: 8px;
-            padding: 0.75rem;
-            font-size: 0.88rem;
+            padding: 0.7rem;
+            font-size: 0.86rem;
         }
 
         .tour-item {
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 0.95rem;
-            margin-bottom: 0.9rem;
+            padding: 0.9rem;
+            margin-bottom: 0.85rem;
             background: #fcfdfc;
-            transition: border-color 0.2s;
         }
 
         .tour-item.active-tour {
@@ -226,12 +225,12 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.45rem;
+            gap: 0.4rem;
+            margin-bottom: 0.4rem;
         }
 
         .tour-title {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             color: var(--primary);
         }
@@ -239,41 +238,40 @@
         .tour-specs {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.65rem 1.1rem;
-            font-size: 0.86rem;
-            color: var(--text);
-            margin: 0.45rem 0;
+            gap: 0.5rem 1rem;
+            font-size: 0.85rem;
+            margin: 0.4rem 0;
         }
 
         .tour-note {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--muted);
             background: #f1f5f9;
             padding: 0.45rem 0.65rem;
             border-radius: 6px;
-            margin: 0.45rem 0;
+            margin: 0.4rem 0;
         }
 
         .tour-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.65rem;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
         }
 
         .secret-route-box {
-            margin-top: 0.7rem;
-            padding: 0.7rem;
+            margin-top: 0.65rem;
+            padding: 0.65rem;
             background: var(--accent-soft);
             border-left: 4px solid var(--accent);
             border-radius: 6px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
         }
 
         .map-wrapper {
             position: relative;
             width: 100%;
-            height: 430px;
+            height: 410px;
             border-radius: 10px;
             overflow: hidden;
             border: 1px solid var(--border);
@@ -292,20 +290,17 @@
             bottom: 10px;
             left: 10px;
             right: 10px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.93);
             border: 1px solid rgba(27, 67, 50, 0.25);
             border-radius: 8px;
-            padding: 0.45rem 0.75rem;
-            font-size: 0.82rem;
+            padding: 0.4rem 0.7rem;
+            font-size: 0.8rem;
             color: var(--text);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
-            pointer-events: auto;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            gap: 0.4rem;
         }
 
         .pin-dot {
@@ -319,23 +314,23 @@
         .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         @media (max-width: 720px) {
             .two-col { grid-template-columns: 1fr; }
-            .map-wrapper { height: 360px; }
+            .map-wrapper { height: 340px; }
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
         }
 
         th, td {
             text-align: left;
-            padding: 0.45rem 0.4rem;
+            padding: 0.4rem 0.35rem;
             border-bottom: 1px solid var(--border);
         }
 
@@ -350,8 +345,8 @@
             color: #1e3a8a;
             padding: 0.35rem 0.6rem;
             border-radius: 6px;
-            font-size: 0.82rem;
-            margin-top: 0.55rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
         }
     </style>
 </head>
@@ -362,8 +357,10 @@
         <span class="boot">🥾</span>
         <span class="code-4448">4448</span>
     </div>
-    <h1>Wandergruppe Homburg – Läufelfingen</h1>
-    <p>Wanderplan-PWA • swisstopo • ÖV &amp; Billett-Check • Live-Wetter</p>
+    <div class="header-text">
+        <h1>Wandergruppe Homburg – Läufelfingen</h1>
+        <p>Wanderplan • swisstopo • ÖV &amp; Wetter</p>
+    </div>
 </header>
 
 <div class="container">
@@ -372,26 +369,26 @@
     <section class="card">
         <div class="card-header">
             <h2>🔐 Wanderleiter-Bereich</h2>
-            <span id="leader-badge" class="badge badge-amber hidden">Leiter-Modus aktiv (PIN 4448)</span>
+            <span id="leader-badge" class="badge badge-amber hidden">Leiter-Modus aktiv</span>
         </div>
 
-        <div id="pin-login-box" class="leader-bar">
-            <input type="password" id="pin-input" placeholder="Leiter-PIN eingeben" maxlength="6" inputmode="numeric" aria-label="Leiter-PIN">
-            <button onclick="verifyPin()">Freischalten</button>
+        <form id="pin-login-box" class="leader-bar" onsubmit="event.preventDefault(); verifyPin();">
+            <input type="text" id="pin-input" placeholder="PIN (4448)" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Leiter-PIN">
+            <button type="button" id="pin-submit-btn" onclick="verifyPin()">Freischalten</button>
             <span id="pin-msg" style="font-size: 0.84rem; color: var(--danger);"></span>
-        </div>
+        </form>
 
         <div id="leader-protected-area" class="hidden">
             <div class="leader-bar" style="justify-content: space-between;">
                 <div>
-                    <strong>Angemeldet als Wanderleitung:</strong>
+                    <strong>Wanderleitung:</strong>
                     <select id="active-leader-select" onchange="setActiveLeader()">
                         <option value="KG">KG – Karl Gysin</option>
                         <option value="DF">DF – Dieter Forter</option>
                         <option value="HK">HK – Hansjakob Kündig</option>
                     </select>
                 </div>
-                <button class="btn-danger btn-sm" onclick="lockLeaderArea()">Sperren</button>
+                <button type="button" class="btn-danger btn-sm" onclick="lockLeaderArea()">Sperren</button>
             </div>
 
             <div class="leader-grid" id="leader-contacts-grid"></div>
@@ -406,13 +403,13 @@
     <!-- 2. WANDERPLAN AUS GOOGLE-SHEETS-CSV -->
     <section class="card">
         <div class="card-header">
-            <h2>📅 Wanderplan (Google Sheets Live)</h2>
+            <h2>📅 Wanderplan</h2>
             <div style="display:flex; gap:0.4rem; align-items:center;">
-                <span id="csv-status" class="badge badge-green">Bereit</span>
-                <button class="btn-sm btn-outline" onclick="fetchSheetCsv()">↻ Neu laden</button>
+                <span id="csv-status" class="badge badge-green">Lade...</span>
+                <button type="button" class="btn-sm btn-outline" onclick="fetchSheetCsv()">↻ Neu laden</button>
             </div>
         </div>
-        <div id="tours-list">Lade Wanderdaten...</div>
+        <div id="tours-list"></div>
     </section>
 
     <!-- 3. SWISSTOPO-KARTE MIT DEZENTEN START-/ZIEL-HINWEISEN & GPS -->
@@ -420,8 +417,8 @@
         <div class="card-header">
             <h2>🗺️ swisstopo Landeskarte</h2>
             <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
-                <span id="secret-layer-indicator" class="badge badge-amber hidden">🔒 Geheimer GPX/KML-Layer eingeblendet</span>
-                <button class="btn-sm btn-amber" onclick="activateBlueGpsDot()">🔵 GPS-Standortpunkt</button>
+                <span id="secret-layer-indicator" class="badge badge-amber hidden">🔒 Geheimer GPX/KML-Layer aktiv</span>
+                <button type="button" class="btn-sm btn-amber" onclick="activateBlueGpsDot()">🔵 GPS-Standortpunkt</button>
             </div>
         </div>
 
@@ -429,22 +426,21 @@
             <iframe
                 id="swisstopo-frame"
                 title="swisstopo Karte Läufelfingen"
-                src="about:blank"
-                allow="geolocation"
-                loading="lazy">
+                src="https://map.geo.admin.ch/embed.html?lang=de&topic=ech&bgLayer=ch.swisstopo.pixelkarte-farbe&E=2631450&N=1249380&zoom=6"
+                allow="geolocation">
             </iframe>
 
             <div class="subtle-map-overlay" id="subtle-route-hint">
                 <div>
-                    <span class="pin-dot" style="background:#16a34a;"></span><strong>Start:</strong> <span id="hint-start">Bahnhof Läufelfingen</span>
+                    <span class="pin-dot" style="background:#16a34a;"></span><strong>Start:</strong> <span id="hint-start">Läufelfingen, Bahnhof</span>
                     &nbsp;|&nbsp;
-                    <span class="pin-dot" style="background:#2563eb;"></span><strong>Ziel:</strong> <span id="hint-ziel">Bahnhof Läufelfingen</span>
+                    <span class="pin-dot" style="background:#2563eb;"></span><strong>Ziel:</strong> <span id="hint-ziel">Läufelfingen, Bahnhof</span>
                 </div>
-                <div id="hint-coords" style="color: var(--muted); font-size: 0.78rem;">LV95: 2'631'450 / 1'249'380</div>
+                <div id="hint-coords" style="color: var(--muted); font-size: 0.76rem;">LV95: 2631450 / 1249380</div>
             </div>
         </div>
-        <p id="gps-status-text" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem;">
-            Dezente Start-/Ziel-Anzeige ohne dominante rote Marker. Mit «GPS-Standortpunkt» erscheint der blaue Standortpunkt direkt in der swisstopo-Karte.
+        <p id="gps-status-text" style="font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem;">
+            Dezente Start-/Ziel-Anzeige. Mit «GPS-Standortpunkt» erscheint der blaue Standortpunkt direkt in der swisstopo-Karte.
         </p>
     </section>
 
@@ -456,24 +452,24 @@
                 <span class="badge badge-blue">Zone 551</span>
             </div>
 
-            <div id="selected-tour-ov" style="font-size: 0.88rem; margin-bottom: 0.65rem;">
+            <div id="selected-tour-ov" style="font-size: 0.86rem; margin-bottom: 0.6rem;">
                 <strong>Aktive Tour:</strong> <span id="ov-tour-label">Läufelfingen – Rundtour</span><br>
-                <strong>Hinfahrt / Start:</strong> <span id="ov-start-info">Bahnhof Läufelfingen</span><br>
-                <strong>Rückfahrt / Ziel:</strong> <span id="ov-ziel-info">Bahnhof Läufelfingen</span><br>
-                <strong>Billett-Info:</strong> <span id="ov-ticket-info" style="color: var(--primary); font-weight: 600;">TNW / A-Welle Zone 551 (U-Abo gültig)</span>
+                <strong>Hinfahrt / Start:</strong> <span id="ov-start-info">Läufelfingen, Bahnhof</span><br>
+                <strong>Rückfahrt / Ziel:</strong> <span id="ov-ziel-info">Läufelfingen, Bahnhof</span><br>
+                <strong>Billett-Info:</strong> <span id="ov-ticket-info" style="color: var(--primary); font-weight: 600;">TNW / A-Welle Zone 551</span>
             </div>
 
             <div class="zone-pill">
-                🎫 <strong>Tarifverbund-Hinweis:</strong> Läufelfingen liegt in der Überlappungszone <strong>TNW &amp; A-Welle Zone 551</strong>. Bitte bei Fahrten Richtung Olten (A-Welle) bzw. Liestal/Basel (TNW) Anschlussbillette prüfen.
+                🎫 <strong>Tarifverbund-Hinweis:</strong> Überlappungszone <strong>TNW &amp; A-Welle Zone 551</strong> (Läufelfingen). Bei Fahrten Richtung Olten (A-Welle) bzw. Liestal/Basel (TNW) Anschlussbillette prüfen.
             </div>
 
-            <div style="margin-top: 0.75rem; display:flex; flex-wrap:wrap; gap:0.45rem;">
-                <button class="btn-sm" onclick="openSbbTimetable('hin')">🚆 SBB Hinfahrt prüfen</button>
-                <button class="btn-sm btn-outline" onclick="openSbbTimetable('rueck')">🚆 SBB Rückfahrt prüfen</button>
+            <div style="margin-top: 0.7rem; display:flex; flex-wrap:wrap; gap:0.45rem;">
+                <button type="button" class="btn-sm" onclick="openSbbTimetable('hin')">🚆 SBB Hinfahrt</button>
+                <button type="button" class="btn-sm btn-outline" onclick="openSbbTimetable('rueck')">🚆 SBB Rückfahrt</button>
             </div>
 
-            <h3 style="font-size: 0.92rem; color: var(--primary); margin: 0.9rem 0 0.4rem;">Nächste Abfahrten ab Läufelfingen</h3>
-            <div id="live-stationboard">Lade Live-Abfahrten...</div>
+            <h3 style="font-size: 0.9rem; color: var(--primary); margin: 0.85rem 0 0.35rem;">Nächste Abfahrten ab Läufelfingen</h3>
+            <div id="live-stationboard">Lade Abfahrten...</div>
         </section>
 
         <section class="card">
@@ -481,7 +477,7 @@
                 <h2>🌦️ Live-Wetterbericht</h2>
                 <span id="weather-location-badge" class="badge badge-green">Läufelfingen</span>
             </div>
-            <div id="weather-box">Lade Open-Meteo Wetterdaten...</div>
+            <div id="weather-box">Lade Wetterdaten...</div>
         </section>
     </div>
 
@@ -489,51 +485,75 @@
 
 <script>
     // =========================================================================
-    // PWA MANIFEST MIT SCHWEIZER WANDERWEG-GELB (#FFCC00), SCHUHSYMBOL & "4448"
+    // ANDROID & IOS STARTBILDSCHIRM-ICON ALS PNG GENERIEREN (WANDERSCHUH + 4448 NICHT FETT)
     // =========================================================================
-    (function setupDynamicPwaManifest() {
-        const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
-            <rect width='512' height='512' rx='112' fill='#FFCC00'/>
-            <text x='256' y='295' font-size='250' text-anchor='middle'>🥾</text>
-            <text x='256' y='448' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='112' fill='#000000' text-anchor='middle'>4448</text>
-        </svg>`;
-        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+    (function generateAndroidPngIconAndManifest() {
+        try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext("2d");
 
-        const manifest = {
-            name: "4448 – Wandergruppe Homburg",
-            short_name: "4448",
-            start_url: ".",
-            display: "standalone",
-            background_color: "#FFCC00",
-            theme_color: "#FFCC00",
-            icons: [
-                {
-                    src: iconUrl,
-                    sizes: "512x512",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                }
-            ]
-        };
+            ctx.fillStyle = "#FFCC00";
+            ctx.fillRect(0, 0, 512, 512);
 
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        manifestLink.href = URL.createObjectURL(blob);
-        document.head.appendChild(manifestLink);
+            ctx.font = "230px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("🥾", 256, 200);
+
+            ctx.fillStyle = "#000000";
+            ctx.font = "normal 104px sans-serif";
+            ctx.fillText("4448", 256, 395);
+
+            const pngDataUrl = canvas.toDataURL("image/png");
+
+            const fav = document.getElementById("dynamic-favicon");
+            const apple = document.getElementById("dynamic-apple-icon");
+            if (fav) fav.href = pngDataUrl;
+            if (apple) apple.href = pngDataUrl;
+
+            const manifest = {
+                name: "4448",
+                short_name: "4448",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#FFCC00",
+                theme_color: "#1b4332",
+                icons: [
+                    {
+                        src: pngDataUrl,
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any"
+                    }
+                ]
+            };
+
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            const link = document.createElement("link");
+            link.rel = "manifest";
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        } catch (e) {}
     })();
 
     // =========================================================================
-    // FESTE KONFIGURATION DER WANDERGRUPPE HOMBURG (LÄUFELFINGEN)
+    // FEST HINTERLEGTE GOOGLE-SHEETS-CSV-LINKS (TABELLENBLATT GID 1668551494)
     // =========================================================================
-    const SHEET_CSV_URL = "https://google.com";
+    const SHEET_ID = "1fD84ebhN-g72c6foNixiORSLENrvp1doJA7fDNDVcP4";
+    const SHEET_GID = "1668551494";
+    const SHEET_CSV_URLS = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`
+    ];
+
     const LEADER_PIN = "4448";
 
     const LEADERS = {
         KG: {
             code: "KG",
             name: "Karl Gysin",
-            role: "Wanderleiter",
             phoneDisplay: "079 341 12 08",
             phoneIntl: "+41793411208",
             waNumber: "41793411208",
@@ -542,7 +562,6 @@
         DF: {
             code: "DF",
             name: "Dieter Forter",
-            role: "Wanderleiter",
             phoneDisplay: "079 418 55 29",
             phoneIntl: "+41794185529",
             waNumber: "41794185529",
@@ -551,7 +570,6 @@
         HK: {
             code: "HK",
             name: "Hansjakob Kündig",
-            role: "Wanderleiter",
             phoneDisplay: "079 602 74 91",
             phoneIntl: "+41796027491",
             waNumber: "41796027491",
@@ -591,76 +609,52 @@
             E: "2631450",
             N: "1249380",
             SchweizMobil_Link: "https://schweizmobil.ch?E=2631450&N=1249380&resolution=5.0"
-        },
-        {
-            Datum: "28.01.2027",
-            Status: "Geplant",
-            Titel: "Unterer Hauenstein – Froburg – Olten",
-            Leiter: "DF",
-            Start_OEV: "Läufelfingen, Bahnhof",
-            Ziel_OEV: "Olten, Bahnhof",
-            Gehzeit_Min: "225",
-            Abfahrt: "08:48",
-            Hinweis: "Rückfahrt mit S9 ab Olten (Halbstundentakt).",
-            Distanz_km: "13.2",
-            Aufstieg_m: "360",
-            Abstieg_m: "520",
-            Billett_Info: "A-Welle ab Zone 551 nach Olten (U-Abo: Anschlussbillett A-Welle lösen)",
-            E: "2633120",
-            N: "1247150",
-            SchweizMobil_Link: "https://schweizmobil.ch?E=2633120&N=1247150&resolution=6.0"
-        },
-        {
-            Datum: "11.02.2027",
-            Status: "Geplant",
-            Titel: "Buckten – Dietisberg – Sissach",
-            Leiter: "HK",
-            Start_OEV: "Buckten, Bahnhof",
-            Ziel_OEV: "Sissach, Bahnhof",
-            Gehzeit_Min: "180",
-            Abfahrt: "09:12",
-            Hinweis: "Hinfahrt mit S9 ab Läufelfingen 09:12 Uhr nach Buckten.",
-            Distanz_km: "9.6",
-            Aufstieg_m: "240",
-            Abstieg_m: "340",
-            Billett_Info: "TNW ab Zone 551 bis Sissach (im TNW U-Abo inbegriffen)",
-            E: "2630980",
-            N: "1251220",
-            SchweizMobil_Link: "https://schweizmobil.ch?E=2630980&N=1251220&resolution=5.0"
         }
     ];
 
     let isLeaderUnlocked = false;
-    let toursData = [];
+    let toursData = FALLBACK_CSV_ROWS.slice();
     let selectedTourIndex = 0;
     let gpsActive = false;
 
+    function safeGetStorage(key) {
+        try { return sessionStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+        try { sessionStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeRemoveStorage(key) {
+        try { sessionStorage.removeItem(key); } catch (e) {}
+    }
+
     // =========================================================================
-    // 1. WANDERLEITER-SCHUTZ (PIN 4448) & KONTAKTE
+    // 1. WANDERLEITER-SCHUTZ (PIN 4448)
     // =========================================================================
     function verifyPin() {
-        const val = document.getElementById("pin-input").value.trim();
-        const msg = document.getElementById("pin-msg");
-        if (val === LEADER_PIN) {
+        const inputEl = document.getElementById("pin-input");
+        const msgEl = document.getElementById("pin-msg");
+        const cleaned = (inputEl.value || "").replace(/\D/g, "");
+
+        if (cleaned === LEADER_PIN) {
             isLeaderUnlocked = true;
-            sessionStorage.setItem("wgh_pin_ok", "1");
-            msg.textContent = "";
+            safeSetStorage("wgh_pin_ok", "1");
+            msgEl.textContent = "";
             applyLeaderState();
         } else {
-            msg.textContent = "Falscher PIN! Nur für Wanderleiter (KG / DF / HK).";
+            msgEl.textContent = "Falscher PIN! Bitte 4448 eingeben.";
         }
     }
 
     function lockLeaderArea() {
         isLeaderUnlocked = false;
-        sessionStorage.removeItem("wgh_pin_ok");
+        safeRemoveStorage("wgh_pin_ok");
         document.getElementById("pin-input").value = "";
         applyLeaderState();
     }
 
     function setActiveLeader() {
         const code = document.getElementById("active-leader-select").value;
-        sessionStorage.setItem("wgh_leader_code", code);
+        safeSetStorage("wgh_leader_code", code);
     }
 
     function applyLeaderState() {
@@ -674,7 +668,7 @@
             protectedArea.classList.remove("hidden");
             badge.classList.remove("hidden");
             mapSecretBadge.classList.remove("hidden");
-            const saved = sessionStorage.getItem("wgh_leader_code");
+            const saved = safeGetStorage("wgh_leader_code");
             if (saved && LEADERS[saved]) {
                 document.getElementById("active-leader-select").value = saved;
             }
@@ -704,7 +698,7 @@
                     <a href="tel:${l.phoneIntl}" style="text-decoration:none;">
                         <button type="button" class="btn-sm">📞 Direktwahl</button>
                     </a>
-                    <a href="https://wa.me/${l.waNumber}?text=${encodeURIComponent("Hoi " + l.name.split(" ")[0] + ", kurze Info von der Wanderleitung Homburg:")}" target="_blank" rel="noopener" style="text-decoration:none;">
+                    <a href="https://wa.me/${l.waNumber}?text=${encodeURIComponent("Hoi " + l.name.split(" ")[0] + ", Info von der Wanderleitung Homburg:")}" target="_blank" rel="noopener" style="text-decoration:none;">
                         <button type="button" class="btn-sm btn-wa">💬 WhatsApp</button>
                     </a>
                 </div>
@@ -721,32 +715,47 @@
     }
 
     // =========================================================================
-    // 2. GOOGLE-SHEETS-CSV PARSER
+    // 2. GOOGLE-SHEETS-CSV LADEN & RFC-4180 CSV-PARSER (KOMMA & SEMIKOLON)
     // =========================================================================
     async function fetchSheetCsv() {
         const statusEl = document.getElementById("csv-status");
-        statusEl.textContent = "Lade CSV...";
+        statusEl.textContent = "Lade Google Sheet...";
         statusEl.className = "badge badge-amber";
 
-        try {
-            const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            const rawText = await response.text();
+        let loadedRows = null;
 
-            if (rawText.trim().startsWith("<!DOCTYPE") || rawText.trim().startsWith("<html")) {
-                throw new Error("Kein CSV-Format");
+        for (const url of SHEET_CSV_URLS) {
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+                clearTimeout(timer);
+
+                if (!response.ok) continue;
+                const rawText = await response.text();
+
+                if (!rawText || rawText.trim().startsWith("<!DOCTYPE") || rawText.trim().startsWith("<html")) {
+                    continue;
+                }
+
+                const parsed = parseCsvRobust(rawText);
+                if (parsed.length > 0) {
+                    loadedRows = parsed;
+                    break;
+                }
+            } catch (err) {
+                // Nächsten Endpunkt versuchen
             }
+        }
 
-            const parsed = parseCsvText(rawText);
-            if (parsed.length === 0) throw new Error("Keine Zeilen gefunden");
-
-            toursData = parsed;
-            statusEl.textContent = "Google Sheets aktiv (" + toursData.length + ")";
+        if (loadedRows && loadedRows.length > 0) {
+            toursData = loadedRows;
+            statusEl.textContent = "Google Sheets Live (" + toursData.length + " Touren)";
             statusEl.className = "badge badge-green";
-        } catch (err) {
-            toursData = FALLBACK_CSV_ROWS;
-            statusEl.textContent = "Offline-Backup (" + toursData.length + " Touren)";
-            statusEl.className = "badge badge-amber";
+        } else {
+            toursData = FALLBACK_CSV_ROWS.slice();
+            statusEl.textContent = "Hinweis: Sheet bitte öffentlich freigeben";
+            statusEl.className = "badge badge-red";
         }
 
         selectedTourIndex = 0;
@@ -754,26 +763,73 @@
         selectTour(0);
     }
 
-    function parseCsvText(text) {
-        const lines = text.split(/?
-/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) return [];
+    // Unterstützt sowohl Semikolon (;) als auch Google-Sheets-Standard-Komma (,) inkl. Anführungszeichen
+    function parseCsvRobust(text) {
+        const cleanText = text.replace(/^﻿/, "").trim();
+        if (!cleanText) return [];
 
-        const delimiter = lines[0].includes(";") ? ";" : ",";
-        const headers = lines[0].split(delimiter).map(h => h.trim().replace(/^"|"$/g, ""));
+        const firstLine = cleanText.split(/?
+/)[0];
+        const semiCount = (firstLine.match(/;/g) || []).length;
+        const commaCount = (firstLine.match(/,/g) || []).length;
+        const delimiter = semiCount >= commaCount && semiCount > 0 ? ";" : ",";
 
         const rows = [];
-        for (let i = 1; i < lines.length; i++) {
-            const cols = lines[i].split(delimiter).map(c => c.trim().replace(/^"|"$/g, ""));
-            const obj = {};
-            headers.forEach((h, idx) => {
-                obj[h] = cols[idx] !== undefined ? cols[idx] : "";
-            });
-            if (obj.Datum || obj.Titel) {
-                rows.push(obj);
+        let currentRow = [];
+        let currentVal = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < cleanText.length; i++) {
+            const ch = cleanText[i];
+            const nextCh = cleanText[i + 1];
+
+            if (ch === '"') {
+                if (inQuotes && nextCh === '"') {
+                    currentVal += '"';
+                    i++;
+                } else {
+                    inQuotes = !inQuotes;
+                }
+            } else if (ch === delimiter && !inQuotes) {
+                currentRow.push(currentVal.trim());
+                currentVal = "";
+            } else if ((ch === "
+" || (ch === "" && nextCh === "
+")) && !inQuotes) {
+                if (ch === "") i++;
+                currentRow.push(currentVal.trim());
+                if (currentRow.some(cell => cell.length > 0)) {
+                    rows.push(currentRow);
+                }
+                currentRow = [];
+                currentVal = "";
+            } else {
+                currentVal += ch;
             }
         }
-        return rows;
+
+        if (currentVal.length > 0 || currentRow.length > 0) {
+            currentRow.push(currentVal.trim());
+            if (currentRow.some(cell => cell.length > 0)) {
+                rows.push(currentRow);
+            }
+        }
+
+        if (rows.length < 2) return [];
+
+        const headers = rows[0].map(h => h.trim());
+        const objects = [];
+
+        for (let r = 1; r < rows.length; r++) {
+            const obj = {};
+            headers.forEach((h, idx) => {
+                obj[h] = rows[r][idx] !== undefined ? rows[r][idx] : "";
+            });
+            if (obj.Datum || obj.Titel) {
+                objects.push(obj);
+            }
+        }
+        return objects;
     }
 
     function formatDuration(minStr) {
@@ -789,7 +845,12 @@
         list.innerHTML = "";
 
         toursData.forEach((t, idx) => {
-            const leaderObj = LEADERS[t.Leiter] || LEADERS.KG;
+            const leaderKey = (t.Leiter || "KG").trim().toUpperCase();
+            const leaderObj = LEADERS[leaderKey] || {
+                code: leaderKey || "WL",
+                name: leaderKey || "Wanderleitung",
+                waNumber: LEADERS.KG.waNumber
+            };
             const isSelected = idx === selectedTourIndex;
             const statusClass = (t.Status || "").toLowerCase().includes("abgesagt") ? "badge-red" : "badge-green";
 
@@ -802,8 +863,8 @@
                 secretHtml = `
                     <div class="secret-route-box">
                         <strong>🔒 Geheime Wanderleiter-Route (${leaderObj.code} – ${leaderObj.name}):</strong><br>
-                        Koordinaten LV95: <code>E ${t.E || "2631450"} / N ${t.N || "1249380"}</code> (direkt in Karte eingeblendet)<br>
-                        <a href="${smLink}" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.35rem; color:#92400e; font-weight:700;">
+                        LV95: <code>E ${t.E || "2631450"} / N ${t.N || "1249380"}</code> (in Karte eingeblendet)<br>
+                        <a href="${smLink}" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.3rem; color:#92400e; font-weight:700;">
                             🗺️ Exklusive SchweizMobil-Route öffnen ↗
                         </a>
                     </div>
@@ -812,32 +873,30 @@
 
             card.innerHTML = `
                 <div class="tour-top">
-                    <div>
-                        <span class="tour-title">${t.Datum} – ${t.Titel}</span>
-                    </div>
+                    <span class="tour-title">${t.Datum} – ${t.Titel}</span>
                     <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
                         <span class="badge ${statusClass}">${t.Status || "Geplant"}</span>
-                        <span class="badge badge-amber">Leitung: ${leaderObj.code} (${leaderObj.name})</span>
+                        <span class="badge badge-amber">Leitung: ${leaderObj.code}</span>
                     </div>
                 </div>
 
                 <div class="tour-specs">
-                    <span>🚆 <strong>Start:</strong> ${t.Start_OEV || "Läufelfingen"} (Abfahrt ${t.Abfahrt || "–"})</span>
+                    <span>🚆 <strong>Start:</strong> ${t.Start_OEV || "Läufelfingen"} (${t.Abfahrt || "–"})</span>
                     <span>🏁 <strong>Ziel:</strong> ${t.Ziel_OEV || "Läufelfingen"}</span>
-                    <span>⏱️ <strong>Gehzeit:</strong> ${formatDuration(t.Gehzeit_Min)}</span>
-                    <span>📏 <strong>Distanz:</strong> ${t.Distanz_km || "–"} km</span>
-                    <span>⛰️ <strong>Höhenmeter:</strong> +${t.Aufstieg_m || "0"} m / -${t.Abstieg_m || "0"} m</span>
+                    <span>⏱️ ${formatDuration(t.Gehzeit_Min)}</span>
+                    <span>📏 ${t.Distanz_km || "–"} km</span>
+                    <span>⛰️ +${t.Aufstieg_m || "0"} / -${t.Abstieg_m || "0"} m</span>
                 </div>
 
                 <div class="tour-note">
                     🎫 <strong>Billett:</strong> ${t.Billett_Info || "TNW / A-Welle Zone 551"}<br>
-                    ℹ️ <strong>Hinweis:</strong> ${t.Hinweis || "Keine besonderen Hinweise."}
+                    ℹ️ ${t.Hinweis || "Keine besonderen Hinweise."}
                 </div>
 
                 <div class="tour-actions">
-                    <button type="button" class="btn-sm" onclick="selectTour(${idx})">🗺️ Karte, ÖV &amp; Wetter wählen</button>
-                    <button type="button" class="btn-sm btn-wa" onclick="whatsAppTourAction(${idx}, 'ANMELDUNG')">✅ WhatsApp Anmeldung an ${leaderObj.code}</button>
-                    <button type="button" class="btn-sm btn-muted" onclick="whatsAppTourAction(${idx}, 'ABMELDUNG')">❌ WhatsApp Abmeldung an ${leaderObj.code}</button>
+                    <button type="button" class="btn-sm" onclick="selectTour(${idx})">🗺️ Auf Karte &amp; ÖV zeigen</button>
+                    <button type="button" class="btn-sm btn-wa" onclick="whatsAppTourAction(${idx}, 'ANMELDUNG')">✅ Anmeldung (${leaderObj.code})</button>
+                    <button type="button" class="btn-sm btn-muted" onclick="whatsAppTourAction(${idx}, 'ABMELDUNG')">❌ Abmeldung (${leaderObj.code})</button>
                 </div>
 
                 ${secretHtml}
@@ -859,17 +918,18 @@
 
     function whatsAppTourAction(idx, actionType) {
         const tour = toursData[idx];
-        const leaderObj = LEADERS[tour.Leiter] || LEADERS.KG;
+        const leaderKey = (tour.Leiter || "KG").trim().toUpperCase();
+        const leaderObj = LEADERS[leaderKey] || LEADERS.KG;
         const firstName = leaderObj.name.split(" ")[0];
 
         const message =
             `Hoi ${firstName} (${leaderObj.code}),
 ` +
-            `hiermit meine *${actionType}* für die Wanderung der Wandergruppe Homburg:
+            `hiermit meine *${actionType}* für die Wandergruppe Homburg:
 ` +
             `📅 *${tour.Datum}*: ${tour.Titel}
 ` +
-            `🚆 Treffpunkt/Start: ${tour.Start_OEV} (${tour.Abfahrt})
+            `🚆 Start: ${tour.Start_OEV} (${tour.Abfahrt})
 ` +
             `👤 Name: `;
 
@@ -880,13 +940,20 @@
     // =========================================================================
     // 3. SWISSTOPO-KARTE
     // =========================================================================
+    function parseSwissCoord(val, fallback) {
+        if (!val) return fallback;
+        const cleaned = String(val).replace(/['\s]/g, "").replace(",", ".");
+        const num = parseFloat(cleaned);
+        return isNaN(num) ? fallback : num;
+    }
+
     function updateSwisstopoMap(tour) {
         const frame = document.getElementById("swisstopo-frame");
-        const E = parseFloat(tour && tour.E ? tour.E : LAEUFELFINGEN_LV95.E);
-        const N = parseFloat(tour && tour.N ? tour.N : LAEUFELFINGEN_LV95.N);
+        const E = parseSwissCoord(tour && tour.E, LAEUFELFINGEN_LV95.E);
+        const N = parseSwissCoord(tour && tour.N, LAEUFELFINGEN_LV95.N);
 
-        document.getElementById("hint-start").textContent = (tour && tour.Start_OEV) ? tour.Start_OEV : "Bahnhof Läufelfingen";
-        document.getElementById("hint-ziel").textContent = (tour && tour.Ziel_OEV) ? tour.Ziel_OEV : "Bahnhof Läufelfingen";
+        document.getElementById("hint-start").textContent = (tour && tour.Start_OEV) ? tour.Start_OEV : "Läufelfingen, Bahnhof";
+        document.getElementById("hint-ziel").textContent = (tour && tour.Ziel_OEV) ? tour.Ziel_OEV : "Läufelfingen, Bahnhof";
         document.getElementById("hint-coords").textContent = `LV95: ${Math.round(E)} / ${Math.round(N)}`;
 
         let params = new URLSearchParams({
@@ -907,7 +974,10 @@
             params.set("layers_opacity", "0.85,0.9");
         }
 
-        frame.src = `https://map.geo.admin.ch/embed.html?${params.toString()}`;
+        const targetUrl = `https://map.geo.admin.ch/embed.html?${params.toString()}`;
+        if (frame.src !== targetUrl) {
+            frame.src = targetUrl;
+        }
     }
 
     function activateBlueGpsDot() {
@@ -915,14 +985,14 @@
         const statusEl = document.getElementById("gps-status-text");
 
         if ("geolocation" in navigator) {
-            statusEl.textContent = "🔵 GPS wird aktiviert – der blaue Standortpunkt erscheint direkt in der swisstopo-Karte...";
+            statusEl.textContent = "🔵 GPS aktiviert – blauer Standortpunkt erscheint in der swisstopo-Karte...";
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     const acc = Math.round(pos.coords.accuracy);
                     statusEl.textContent = `🔵 Blauer GPS-Standortpunkt aktiv (Genauigkeit ca. ±${acc} m).`;
                 },
                 () => {
-                    statusEl.textContent = "🔵 GPS-Modus in swisstopo aktiviert (bitte Standortfreigabe im Browser erlauben).";
+                    statusEl.textContent = "🔵 GPS-Modus aktiviert (bitte Standortfreigabe im Browser erlauben).";
                 },
                 { enableHighAccuracy: true, timeout: 8000 }
             );
@@ -939,7 +1009,7 @@
     function updateOevSection(tour) {
         if (!tour) return;
         document.getElementById("ov-tour-label").textContent = `${tour.Datum} – ${tour.Titel}`;
-        document.getElementById("ov-start-info").textContent = `${tour.Start_OEV || "Läufelfingen, Bahnhof"} (Abfahrt ${tour.Abfahrt || "–"})`;
+        document.getElementById("ov-start-info").textContent = `${tour.Start_OEV || "Läufelfingen, Bahnhof"} (${tour.Abfahrt || "–"})`;
         document.getElementById("ov-ziel-info").textContent = tour.Ziel_OEV || "Läufelfingen, Bahnhof";
         document.getElementById("ov-ticket-info").textContent = tour.Billett_Info || "TNW / A-Welle Zone 551";
     }
@@ -979,7 +1049,7 @@
             html += `</tbody></table>`;
             container.innerHTML = html;
         } catch (e) {
-            container.textContent = "Live-Abfahrten momentan nicht erreichbar (Offline-Modus).";
+            container.textContent = "Live-Abfahrten momentan nicht erreichbar.";
         }
     }
 
@@ -1011,9 +1081,9 @@
         const box = document.getElementById("weather-box");
         const locBadge = document.getElementById("weather-location-badge");
 
-        const coords = tour && tour.E && tour.N
-            ? lv95ToWgs84(parseFloat(tour.E), parseFloat(tour.N))
-            : LAEUFELFINGEN_WGS84;
+        const E = parseSwissCoord(tour && tour.E, null);
+        const N = parseSwissCoord(tour && tour.N, null);
+        const coords = (E && N) ? lv95ToWgs84(E, N) : LAEUFELFINGEN_WGS84;
 
         const label = tour && tour.Start_OEV ? tour.Start_OEV : "Läufelfingen";
         locBadge.textContent = label;
@@ -1027,12 +1097,12 @@
             const d = data.daily;
 
             let html = `
-                <div style="display:flex; justify-content:space-between; align-items:center; background:var(--primary-soft); padding:0.7rem; border-radius:8px; margin-bottom:0.75rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; background:var(--primary-soft); padding:0.65rem; border-radius:8px; margin-bottom:0.7rem;">
                     <div>
-                        <div style="font-size:1.35rem; font-weight:700; color:var(--primary);">${Math.round(c.temperature_2m)} °C</div>
-                        <div style="font-size:0.82rem; color:var(--muted);">Gefühlt ${Math.round(c.apparent_temperature)} °C • Wind ${Math.round(c.wind_speed_10m)} km/h</div>
+                        <div style="font-size:1.3rem; font-weight:700; color:var(--primary);">${Math.round(c.temperature_2m)} °C</div>
+                        <div style="font-size:0.8rem; color:var(--muted);">Gefühlt ${Math.round(c.apparent_temperature)} °C • Wind ${Math.round(c.wind_speed_10m)} km/h</div>
                     </div>
-                    <div style="font-size:1.1rem; font-weight:600;">${weatherCodeLabel(c.weather_code)}</div>
+                    <div style="font-size:1.05rem; font-weight:600;">${weatherCodeLabel(c.weather_code)}</div>
                 </div>
                 <table>
                     <thead><tr><th>Datum</th><th>Wetter</th><th>Min / Max</th><th>Regen</th></tr></thead>
@@ -1075,14 +1145,23 @@
     // =========================================================================
     // INITIALISIERUNG
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-        if (sessionStorage.getItem("wgh_pin_ok") === "1") {
+    function initApp() {
+        if (safeGetStorage("wgh_pin_ok") === "1") {
             isLeaderUnlocked = true;
         }
+        renderTours();
+        updateOevSection(toursData[0]);
         applyLeaderState();
         fetchSheetCsv();
         loadLiveStationboard();
-    });
+        loadWeatherForTour(toursData[0]);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+        initApp();
+    }
 </script>
 
 </body>
