@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="4448">
     <link rel="icon" id="dynamic-favicon" type="image/png" href="">
     <link rel="apple-touch-icon" id="dynamic-apple-icon" href="">
-    <title>4448</title>
+    <title>4448 – Wandergruppe Homburg</title>
     <style>
         :root {
             --primary: #1b4332;
@@ -48,36 +48,55 @@
             padding: 0.65rem 1rem;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 0.75rem;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
         }
 
+        .header-inner {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Hochwertiges, harmonisches Wanderschuh-Emblem auf Schweizer Wanderweg-Gelb */
         .app-start-icon {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             background-color: #FFCC00;
-            color: #000000;
-            border: 1px solid rgba(0, 0, 0, 0.35);
-            border-radius: 10px;
-            padding: 0.2rem 0.5rem;
+            color: #1a1a1a;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 5px 8px 4px;
             flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
         }
 
-        .app-start-icon .boot {
-            font-size: 1.25rem;
-            line-height: 1;
+        .app-start-icon svg {
+            width: 32px;
+            height: 24px;
+            display: block;
         }
 
-        .app-start-icon .code-4448 {
-            color: #000000;
-            font-size: 0.72rem;
+        .app-start-icon .plz-4448 {
+            color: #1a1a1a;
+            font-size: 0.65rem;
             font-weight: 400;
-            letter-spacing: 1px;
-            line-height: 1.1;
-            margin-top: 1px;
+            letter-spacing: 0.8px;
+            line-height: 1;
+            margin-top: 2px;
         }
 
         .header-text {
@@ -93,6 +112,23 @@
         .header-text p {
             font-size: 0.78rem;
             opacity: 0.88;
+        }
+
+        /* Dezenter Zugangsknopf für Wanderleiter oben rechts */
+        .leader-toggle-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 8px;
+            padding: 0.35rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .leader-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
         }
 
         .container {
@@ -355,27 +391,52 @@
 <body>
 
 <header>
-    <div class="app-start-icon" aria-label="Wanderschuh 4448">
-        <span class="boot">🥾</span>
-        <span class="code-4448">4448</span>
-    </div>
-    <div class="header-text">
-        <h1>Wandergruppe Homburg – Läufelfingen</h1>
-        <p>Wanderplan • swisstopo • ÖV &amp; Wetter</p>
+    <div class="header-inner">
+        <div class="brand-group">
+            <div class="app-start-icon" aria-label="Wanderschuh PLZ 4448">
+                <!-- Klassisches, klares Wanderschuh-Emblem (Vektorgrafik) -->
+                <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Sohle mit Profil -->
+                    <path d="M6 38H58V42C58 43.1 57.1 44 56 44H50L48 42H43L41 44H35L33 42H28L26 44H8C6.9 44 6 43.1 6 42V38Z" fill="#1a1a1a"/>
+                    <!-- Schuhkörper -->
+                    <path d="M10 10C10 8.9 10.9 8 12 8H24C25.2 8 26.2 8.8 26.5 10L29 20C33 22.5 41 24.5 51 26.5C55.2 27.3 58 30.8 58 35V37H7V27C7 23.5 8.5 19.5 9.5 15L10 10Z" fill="#5c3a21" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- Schaftpolster oben -->
+                    <path d="M10 11H26.5" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Schnürsenkel / Ösen -->
+                    <line x1="27" y1="15" x2="32" y2="14" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="28.5" y1="20" x2="34" y2="18.5" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="33" y1="24" x2="38" y2="22" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Fersenkappe -->
+                    <path d="M7 29C12 29 15 32 15 37" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="plz-4448">4448</span>
+            </div>
+            <div class="header-text">
+                <h1>Wandergruppe Homburg – Läufelfingen</h1>
+                <p>Wanderplan • swisstopo • ÖV &amp; Wetter</p>
+            </div>
+        </div>
+
+        <button type="button" id="leader-drawer-toggle" class="leader-toggle-btn" onclick="toggleLeaderDrawer()">
+            🔐 Leitung
+        </button>
     </div>
 </header>
 
 <div class="container">
 
-    <!-- 1. WANDERLEITER-SCHUTZ (PIN 4448) -->
-    <section class="card">
+    <!-- 1. WANDERLEITER-BEREICH (STANDARDMÄSSIG EINGEKLAPPT, OHNE SICHTBAREN PIN) -->
+    <section id="leader-section" class="card hidden">
         <div class="card-header">
             <h2>🔐 Wanderleiter-Bereich</h2>
-            <span id="leader-badge" class="badge badge-amber hidden">Leiter-Modus aktiv</span>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+                <span id="leader-badge" class="badge badge-amber hidden">Leiter-Modus aktiv</span>
+                <button type="button" class="btn-sm btn-outline" onclick="toggleLeaderDrawer()">Schliessen</button>
+            </div>
         </div>
 
         <form id="pin-login-box" class="leader-bar" onsubmit="event.preventDefault(); verifyPin();">
-            <input type="text" id="pin-input" placeholder="PIN (4448)" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Leiter-PIN">
+            <input type="password" id="pin-input" placeholder="Leiter-PIN eingeben" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Leiter-PIN">
             <button type="button" id="pin-submit-btn" onclick="verifyPin()">Freischalten</button>
             <span id="pin-msg" style="font-size: 0.84rem; color: var(--danger);"></span>
         </form>
@@ -487,56 +548,68 @@
 
 <script>
     // =========================================================================
-    // ANDROID & IOS STARTBILDSCHIRM-ICON ALS PNG GENERIEREN (WANDERSCHUH + 4448 NICHT FETT)
+    // HOCHWERTIGES WANDERSCHUH-EMBLEM + DEZENTE PLZ 4448 ALS PNG FÜR HOMESCREEN
     // =========================================================================
-    (function generateAndroidPngIconAndManifest() {
+    (function generateBootEmblemIconAndManifest() {
         try {
-            const canvas = document.createElement("canvas");
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext("2d");
+            const svgString = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="108" fill="#FFCC00"/>
+                    <g transform="translate(88, 72) scale(5.25)">
+                        <path d="M6 38H58V42C58 43.1 57.1 44 56 44H50L48 42H43L41 44H35L33 42H28L26 44H8C6.9 44 6 43.1 6 42V38Z" fill="#1a1a1a"/>
+                        <path d="M10 10C10 8.9 10.9 8 12 8H24C25.2 8 26.2 8.8 26.5 10L29 20C33 22.5 41 24.5 51 26.5C55.2 27.3 58 30.8 58 35V37H7V27C7 23.5 8.5 19.5 9.5 15L10 10Z" fill="#5c3a21" stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M10 11H26.5" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="27" y1="15" x2="32" y2="14" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="28.5" y1="20" x2="34" y2="18.5" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                        <line x1="33" y1="24" x2="38" y2="22" stroke="#FFCC00" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M7 29C12 29 15 32 15 37" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+                    <text x="256" y="425" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="72" letter-spacing="6" fill="#1a1a1a" text-anchor="middle">4448</text>
+                </svg>
+            `;
 
-            ctx.fillStyle = "#FFCC00";
-            ctx.fillRect(0, 0, 512, 512);
+            const img = new Image();
+            const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(svgBlob);
 
-            ctx.font = "230px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("🥾", 256, 200);
+            img.onload = function() {
+                const canvas = document.createElement("canvas");
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, 512, 512);
+                URL.revokeObjectURL(url);
 
-            ctx.fillStyle = "#000000";
-            ctx.font = "normal 104px sans-serif";
-            ctx.fillText("4448", 256, 395);
+                const pngDataUrl = canvas.toDataURL("image/png");
+                const fav = document.getElementById("dynamic-favicon");
+                const apple = document.getElementById("dynamic-apple-icon");
+                if (fav) fav.href = pngDataUrl;
+                if (apple) apple.href = pngDataUrl;
 
-            const pngDataUrl = canvas.toDataURL("image/png");
+                const manifest = {
+                    name: "4448 – Wandergruppe Homburg",
+                    short_name: "4448",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#FFCC00",
+                    theme_color: "#1b4332",
+                    icons: [
+                        {
+                            src: pngDataUrl,
+                            sizes: "512x512",
+                            type: "image/png",
+                            purpose: "any"
+                        }
+                    ]
+                };
 
-            const fav = document.getElementById("dynamic-favicon");
-            const apple = document.getElementById("dynamic-apple-icon");
-            if (fav) fav.href = pngDataUrl;
-            if (apple) apple.href = pngDataUrl;
-
-            const manifest = {
-                name: "4448",
-                short_name: "4448",
-                start_url: window.location.href,
-                display: "standalone",
-                background_color: "#FFCC00",
-                theme_color: "#1b4332",
-                icons: [
-                    {
-                        src: pngDataUrl,
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any"
-                    }
-                ]
+                const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                const link = document.createElement("link");
+                link.rel = "manifest";
+                link.href = URL.createObjectURL(mBlob);
+                document.head.appendChild(link);
             };
-
-            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-            const link = document.createElement("link");
-            link.rel = "manifest";
-            link.href = URL.createObjectURL(blob);
-            document.head.appendChild(link);
+            img.src = url;
         } catch (e) {}
     })();
 
@@ -630,8 +703,17 @@
     }
 
     // =========================================================================
-    // 1. WANDERLEITER-SCHUTZ (PIN 4448)
+    // 1. WANDERLEITER-SCHUTZ (EINGEKLAPPT, OHNE SICHTBAREN PIN)
     // =========================================================================
+    function toggleLeaderDrawer() {
+        const sec = document.getElementById("leader-section");
+        sec.classList.toggle("hidden");
+        if (!sec.classList.contains("hidden") && !isLeaderUnlocked) {
+            const input = document.getElementById("pin-input");
+            if (input) input.focus();
+        }
+    }
+
     function verifyPin() {
         const inputEl = document.getElementById("pin-input");
         const msgEl = document.getElementById("pin-msg");
@@ -641,9 +723,10 @@
             isLeaderUnlocked = true;
             safeSetStorage("wgh_pin_ok", "1");
             msgEl.textContent = "";
+            document.getElementById("leader-section").classList.remove("hidden");
             applyLeaderState();
         } else {
-            msgEl.textContent = "Falscher PIN! Bitte 4448 eingeben.";
+            msgEl.textContent = "Ungültiger Zugangscode.";
         }
     }
 
@@ -652,6 +735,7 @@
         safeRemoveStorage("wgh_pin_ok");
         document.getElementById("pin-input").value = "";
         applyLeaderState();
+        document.getElementById("leader-section").classList.add("hidden");
     }
 
     function setActiveLeader() {
@@ -664,12 +748,14 @@
         const protectedArea = document.getElementById("leader-protected-area");
         const badge = document.getElementById("leader-badge");
         const mapSecretBadge = document.getElementById("secret-layer-indicator");
+        const toggleBtn = document.getElementById("leader-drawer-toggle");
 
         if (isLeaderUnlocked) {
             loginBox.classList.add("hidden");
             protectedArea.classList.remove("hidden");
             badge.classList.remove("hidden");
             mapSecretBadge.classList.remove("hidden");
+            toggleBtn.textContent = "🔓 Leitung aktiv";
             const saved = safeGetStorage("wgh_leader_code");
             if (saved && LEADERS[saved]) {
                 document.getElementById("active-leader-select").value = saved;
@@ -681,6 +767,7 @@
             protectedArea.classList.add("hidden");
             badge.classList.add("hidden");
             mapSecretBadge.classList.add("hidden");
+            toggleBtn.textContent = "🔐 Leitung";
         }
 
         renderTours();
@@ -745,9 +832,7 @@
                     loadedRows = parsed;
                     break;
                 }
-            } catch (err) {
-                // Nächsten Endpunkt versuchen
-            }
+            } catch (err) {}
         }
 
         if (loadedRows && loadedRows.length > 0) {
@@ -1155,6 +1240,7 @@
     function initApp() {
         if (safeGetStorage("wgh_pin_ok") === "1") {
             isLeaderUnlocked = true;
+            document.getElementById("leader-section").classList.remove("hidden");
         }
         renderTours();
         updateOevSection(toursData[0]);
