@@ -53,8 +53,14 @@ button{background:var(--p);color:#fff;border:none;cursor:pointer;font-weight:600
 @media(max-width:520px){.ovgrid{grid-template-columns:1fr}}
 .ovbox{background:#f8fafc;border:1px solid var(--b);border-radius:8px;padding:.65rem;font-size:.84rem}
 .ovbox h4{color:var(--p);font-size:.88rem;margin-bottom:.3rem;display:flex;justify-content:space-between}
+.buf-bar{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:.5rem .65rem;margin-bottom:.65rem;font-size:.82rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.buf-ctrl{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.buf-btn{background:#fff;color:#92400e;border:1px solid #d97706;padding:.22rem .5rem;border-radius:6px;font-size:.78rem;font-weight:700}
+.buf-btn:hover{background:#fde68a}
 .price-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:.6rem .7rem;font-size:.83rem;margin-bottom:.65rem}
-.conn-row{border-top:1px dashed #cbd5e1;padding-top:.35rem;margin-top:.35rem;font-size:.8rem}
+.conn-row{border-top:1px dashed #cbd5e1;padding-top:.4rem;margin-top:.4rem;font-size:.81rem}
+.conn-item{padding:.22rem 0;border-bottom:1px dotted #e2e8f0}
+.conn-item:last-child{border-bottom:none}
 table{width:100%;border-collapse:collapse;font-size:.83rem}
 th,td{text-align:left;padding:.38rem .3rem;border-bottom:1px solid var(--b)}
 th{color:var(--m);font-weight:600}
@@ -105,8 +111,26 @@ th{color:var(--m);font-weight:600}
       </div>
       <button type="button" class="bda bsm" onclick="lockL()">Sperren</button>
     </div>
+
+    <div class="lbar" style="margin-top:.6rem;background:#fef3c7;border:1px solid #fcd34d;justify-content:space-between">
+      <div>
+        <strong>🍽️ Einkehr-Puffer (unterwegs anpassbar):</strong>
+        <span id="leader-buf-display" style="font-weight:700;color:#92400e">75 Min.</span>
+      </div>
+      <div class="buf-ctrl">
+        <button type="button" class="buf-btn" onclick="changeBuffer(-15)">-15 Min.</button>
+        <button type="button" class="buf-btn" onclick="changeBuffer(15)">+15 Min.</button>
+        <button type="button" class="buf-btn" onclick="setBuffer(0)">Ohne (0)</button>
+        <button type="button" class="buf-btn" onclick="setBuffer(75)">Standard (75)</button>
+        <button type="button" class="bsm bwa" onclick="shareReturnTimeWa()">📲 Rückfahrt an Gruppe</button>
+      </div>
+    </div>
+
     <div class="lgrid" id="lgrid"></div>
-    <div class="bday"><strong>🎂 Geburtstage Wandergruppe Homburg:</strong><div id="blist" style="margin-top:.35rem"></div></div>
+    <div class="bday">
+      <strong>🎂 Geburtstagsliste (Intern):</strong>
+      <div id="blist" style="margin-top:.35rem;color:var(--m)"></div>
+    </div>
   </div>
 </section>
 
@@ -145,24 +169,44 @@ th{color:var(--m);font-weight:600}
       <h2>🚆 ÖV-Verbindungen &amp; Fahrpreise</h2>
       <span class="bdg bg-b">Basis: Läufelfingen (Zone 551)</span>
     </div>
-    <div style="font-size:.85rem;margin-bottom:.55rem">
+    <div style="font-size:.85rem;margin-bottom:.5rem">
       <strong>Gewählte Tour:</strong> <span id="ovtour">–</span>
+    </div>
+
+    <div class="buf-bar">
+      <div>
+        🍽️ <strong>Pufferzeit Einkehr:</strong>
+        <strong id="ov-buf-val" style="color:#92400e">75 Min.</strong>
+      </div>
+      <div class="buf-ctrl">
+        <button type="button" class="buf-btn" onclick="changeBuffer(-15)" title="15 Min. kürzer">-15m</button>
+        <button type="button" class="buf-btn" onclick="changeBuffer(15)" title="15 Min. länger">+15m</button>
+        <select id="ov-buf-select" onchange="setBuffer(parseInt(this.value,10))" style="padding:.2rem .4rem;font-size:.78rem;border-color:#d97706;background:#fff" aria-label="Pufferzeit Einkehr wählen">
+          <option value="0">0 Min. (keine Einkehr)</option>
+          <option value="30">30 Min.</option>
+          <option value="45">45 Min.</option>
+          <option value="60">60 Min. (1 Std.)</option>
+          <option value="75" selected>75 Min. (Standard)</option>
+          <option value="90">90 Min. (1.5 Std.)</option>
+          <option value="105">105 Min.</option>
+          <option value="120">120 Min. (2 Std.)</option>
+          <option value="150">150 Min. (2.5 Std.)</option>
+        </select>
+      </div>
     </div>
 
     <div class="ovgrid">
       <div class="ovbox">
-        <h4><span>➡️ Hinfahrt</span><span id="ov-hin-time" style="color:var(--a)">–</span></h4>
+        <h4><span>➡️ Hinfahrt (1 Verbindung)</span><span id="ov-hin-time" style="color:var(--a)">–</span></h4>
         <div><strong>Von:</strong> Läufelfingen, Bahnhof</div>
         <div><strong>Nach:</strong> <span id="ov-hin-to">–</span></div>
-        <div id="ov-hin-conn" class="conn-row">Lade SBB-Verbindung...</div>
-        <button type="button" class="bsm" style="margin-top:.45rem;width:100%" onclick="openSbb('hin')">SBB Hinfahrt öffnen</button>
+        <div id="ov-hin-conn" class="conn-row">Lade Verbindung...</div>
       </div>
       <div class="ovbox">
-        <h4><span>⬅️ Rückfahrt</span><span id="ov-rueck-time" style="color:var(--p)">–</span></h4>
+        <h4><span>⬅️ Rückfahrt (3 zur Auswahl)</span><span id="ov-rueck-time" style="color:var(--p)">–</span></h4>
         <div><strong>Von:</strong> <span id="ov-rueck-from">–</span></div>
         <div><strong>Nach:</strong> Läufelfingen, Bahnhof</div>
-        <div id="ov-rueck-conn" class="conn-row">Lade SBB-Verbindung...</div>
-        <button type="button" class="bsm bout" style="margin-top:.45rem;width:100%" onclick="openSbb('rueck')">SBB Rückfahrt öffnen</button>
+        <div id="ov-rueck-conn" class="conn-row">Lade 3 Verbindungen...</div>
       </div>
     </div>
 
@@ -209,16 +253,17 @@ const CSV_URLS=[
   `https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&gid=${GID}`
 ];
 const PIN="4448";
+
+// Hinweis: Hier können bei Bedarf eure echten Mobilnummern eingetragen werden (Format: 4179...)
 const LEADERS={
-  KG:{code:"KG",name:"Karl Gysin",tel:"079 341 12 08",intl:"+41793411208",wa:"41793411208",bday:"14. März"},
-  DF:{code:"DF",name:"Dieter Forter",tel:"079 418 55 29",intl:"+41794185529",wa:"41794185529",bday:"22. August"},
-  HK:{code:"HK",name:"Hansjakob Kündig",tel:"079 602 74 91",intl:"+41796027491",wa:"41796027491",bday:"05. November"}
+  KG:{code:"KG",name:"Karl Gysin",tel:"",intl:"",wa:""},
+  DF:{code:"DF",name:"Dieter Forter",tel:"",intl:"",wa:""},
+  HK:{code:"HK",name:"Hansjakob Kündig",tel:"",intl:"",wa:""}
 };
-const BDAYS=[
-  {n:"Karl Gysin (KG)",d:"14.03."},{n:"Margrit Schweizer",d:"02.04."},{n:"Werner Buser",d:"19.05."},
-  {n:"Heidi Schaub",d:"11.07."},{n:"Dieter Forter (DF)",d:"22.08."},{n:"Ruth Thommen",d:"09.10."},
-  {n:"Hansjakob Kündig (HK)",d:"05.11."},{n:"Peter Strub",d:"28.12."}
-];
+
+// Geburtstagsliste (kann über ein separates Google-Sheet-Tabellenblatt oder hier gepflegt werden)
+const BDAYS=[];
+
 const FALLBACK=[{
   Datum:"27.01.2027",Status:"Findet statt",Titel:"Möhlin - Rheinfelden-Augarten",Leiter:"KG",
   Start_OEV:"Möhlin",Ziel_OEV:"Rheinfelden, Augarten",Gehzeit_Min:"120",Abfahrt:"10:11",
@@ -227,9 +272,60 @@ const FALLBACK=[{
 }];
 
 let unlocked=false,tours=FALLBACK.slice(),selIdx=0,gpsOn=false;
+let einkehrBuffers={};
+
 const sGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
 const sSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 const sDel=k=>{try{sessionStorage.removeItem(k)}catch(e){}};
+const lGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function loadSavedBuffers(){
+  try{
+    const raw=lGet("wgh_buffers_v1");
+    if(raw)einkehrBuffers=JSON.parse(raw)||{};
+  }catch(e){einkehrBuffers={};}
+}
+
+function getTourKey(t){
+  return `${(t&&t.Datum)||""}_${(t&&t.Titel)||""}`.trim();
+}
+
+function getBufferForTour(t){
+  const k=getTourKey(t);
+  if(einkehrBuffers[k]!==undefined)return parseInt(einkehrBuffers[k],10);
+  if(t&&t.Einkehr_Min!==undefined&&t.Einkehr_Min!==""){
+    const parsed=parseInt(t.Einkehr_Min,10);
+    if(!isNaN(parsed))return parsed;
+  }
+  return 75;
+}
+
+function setBuffer(mins){
+  const t=tours[selIdx];if(!t)return;
+  const val=Math.max(0,Math.min(300,parseInt(mins,10)||0));
+  einkehrBuffers[getTourKey(t)]=val;
+  lSet("wgh_buffers_v1",JSON.stringify(einkehrBuffers));
+  updateOev(t);
+}
+
+function changeBuffer(delta){
+  const t=tours[selIdx];if(!t)return;
+  setBuffer(getBufferForTour(t)+delta);
+}
+
+function shareReturnTimeWa(){
+  const t=tours[selIdx];if(!t)return;
+  const buf=getBufferForTour(t);
+  const retTime=addMinutesToTime(t.Abfahrt,t.Gehzeit_Min,buf);
+  const lk=sGet("wgh_lc")||(t.Leiter||"KG").trim().toUpperCase();
+  const lo=LEADERS[lk]||LEADERS.KG;
+  const msg=`🥾 *Info Wandergruppe Homburg (${lo.code})*\n`+
+    `Tour: *${t.Titel}* (${t.Datum})\n`+
+    `🍽️ Einkehrzeit angepasst auf: *${buf} Min.*\n`+
+    `⬅️ Neue geplante Rückfahrt ab *${t.Ziel_OEV||"Läufelfingen"}* nach Läufelfingen: *ca. ${retTime} Uhr*`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+}
 
 function togDrawer(){
   const s=document.getElementById("lsec");s.classList.toggle("hid");
@@ -250,8 +346,18 @@ function applyL(){
   document.getElementById("ltog").textContent=unlocked?"🔓 Leitung aktiv":"🔐 Leitung";
   if(unlocked){
     const c=sGet("wgh_lc");if(c&&LEADERS[c])document.getElementById("lsel").value=c;
-    document.getElementById("lgrid").innerHTML=Object.values(LEADERS).map(l=>`<div class="lcard"><strong>${l.code} – ${l.name}</strong><div style="color:var(--m);font-size:.8rem">Tel: ${l.tel} • Geb.: ${l.bday}</div><div style="display:flex;gap:.4rem;margin-top:.4rem"><a href="tel:${l.intl}"><button type="button" class="bsm">📞 Anrufen</button></a><a href="https://wa.me/${l.wa}" target="_blank" rel="noopener"><button type="button" class="bsm bwa">💬 WhatsApp</button></a></div></div>`).join("");
-    document.getElementById("blist").innerHTML=BDAYS.map(b=>`<span class="bdg bg-a" style="margin:2px">${b.d} ${b.n}</span>`).join(" ");
+    document.getElementById("lgrid").innerHTML=Object.values(LEADERS).map(l=>{
+      const hasPhone=Boolean(l.intl);
+      const telInfo=hasPhone?`Tel: ${l.tel}`:"Telefonnummer noch nicht hinterlegt";
+      const callBtn=hasPhone
+        ?`<a href="tel:${l.intl}"><button type="button" class="bsm">📞 Direktwahl</button></a>`
+        :`<button type="button" class="bsm bmu" disabled title="Nummer im Code eintragen">📞 Direktwahl</button>`;
+      const waLink=l.wa?`https://wa.me/${l.wa}`:`https://wa.me/?text=${encodeURIComponent("Hoi "+l.name.split(" ")[0]+", ")}`;
+      return `<div class="lcard"><strong>${l.code} – ${l.name}</strong><div style="color:var(--m);font-size:.8rem">${telInfo}</div><div style="display:flex;gap:.4rem;margin-top:.4rem">${callBtn}<a href="${waLink}" target="_blank" rel="noopener"><button type="button" class="bsm bwa">💬 WhatsApp</button></a></div></div>`;
+    }).join("");
+    document.getElementById("blist").innerHTML=BDAYS.length
+      ?BDAYS.map(b=>`<span class="bdg bg-a" style="margin:2px">${b.d} ${b.n}</span>`).join(" ")
+      :"Noch keine Geburtstage hinterlegt (können per Google Sheet oder direkt in der Datei ergänzt werden).";
   }
   renderTours();updateMap(tours[selIdx]);
 }
@@ -293,7 +399,7 @@ function fmtMin(m){const n=parseInt(m,10);if(isNaN(n)||n<=0)return m||"";const h
 function renderTours(){
   const el=document.getElementById("tlist");el.innerHTML="";
   tours.forEach((t,i)=>{
-    const lk=(t.Leiter||"KG").trim().toUpperCase(),lo=LEADERS[lk]||{code:lk,name:lk,wa:LEADERS.KG.wa};
+    const lk=(t.Leiter||"KG").trim().toUpperCase(),lo=LEADERS[lk]||{code:lk,name:lk,wa:""};
     const isSel=i===selIdx,ab=(t.Status||"").toLowerCase().includes("abgesagt");
     const sm=(t.SchweizMobil_Link&&t.SchweizMobil_Link.startsWith("http"))?t.SchweizMobil_Link:`https://schweizmobil.ch?E=${t.E||2631450}&N=${t.N||1249380}&resolution=5.0`;
     const sec=unlocked?`<div class="sbox"><strong>🔒 Geheime Route (${lo.code} – ${lo.name}):</strong> LV95 <code>${t.E||2631450} / ${t.N||1249380}</code><br><a href="${sm}" target="_blank" rel="noopener" style="color:#92400e;font-weight:700">🗺️ ${t.SchweizMobil_Link&&!t.SchweizMobil_Link.startsWith("http")?t.SchweizMobil_Link:"SchweizMobil-Route öffnen"} ↗</a></div>`:"";
@@ -319,7 +425,8 @@ function selectTour(i){
 function waTour(i,typ){
   const t=tours[i],lk=(t.Leiter||"KG").trim().toUpperCase(),lo=LEADERS[lk]||LEADERS.KG;
   const msg=`Hoi ${lo.name.split(" ")[0]} (${lo.code}),\nhiermit meine *${typ}* für die Wandergruppe Homburg:\n📅 *${t.Datum}*: ${t.Titel}\n🚆 Abfahrt Läufelfingen: ${t.Abfahrt}\n👤 Name: `;
-  window.open(`https://wa.me/${lo.wa}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+  const target=lo.wa?`https://wa.me/${lo.wa}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(target,"_blank","noopener");
 }
 
 function pCoord(v,fb){const n=parseFloat(String(v||"").replace(/['\s]/g,"").replace(",","."));return isNaN(n)?fb:n;}
@@ -371,32 +478,54 @@ function parseTicketBreakdown(billettInfo){
   return `<div>${raw}</div>`;
 }
 
-function addMinutesToTime(hhmm, mins){
+function addMinutesToTime(hhmm, walkMins, bufferMins){
   const m=String(hhmm||"").match(/(\d{1,2})[:.](\d{2})/);
   if(!m)return "15:00";
-  let total=parseInt(m[1],10)*60+parseInt(m[2],10)+(parseInt(mins,10)||150)+75;
-  total=total%1440;
+  const b=(bufferMins!==undefined&&!isNaN(bufferMins))?bufferMins:75;
+  let total=parseInt(m[1],10)*60+parseInt(m[2],10)+(parseInt(walkMins,10)||150)+b;
+  total=((total%1440)+1440)%1440;
   return String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0");
 }
 
-async function fetchSbbConn(from,to,timeStr,targetId){
+async function fetchSbbConn(from,to,timeStr,targetId,connLimit){
   const box=document.getElementById(targetId);
   if(!from||!to||from.toLowerCase()===to.toLowerCase()){
     box.innerHTML="Direkt ab/bis Läufelfingen (kein Zug/Bus nötig).";return;
   }
   box.textContent="Suche Verbindung...";
   try{
-    const url=`https://transport.opendata.ch/v1/connections?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&time=${encodeURIComponent(timeStr||"09:00")}&limit=2`;
+    const lim=connLimit||1;
+    const url=`https://transport.opendata.ch/v1/connections?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&time=${encodeURIComponent(timeStr||"09:00")}&limit=${lim}`;
     const res=await fetch(url);const d=await res.json();
     if(!d.connections||!d.connections.length){box.textContent="Keine direkte Verbindung gefunden.";return;}
-    box.innerHTML=d.connections.map(c=>{
+    box.innerHTML=d.connections.slice(0,lim).map((c,idx)=>{
       const dep=new Date(c.from.departure).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
       const arr=new Date(c.to.arrival).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
       const prods=(c.products||[]).join(" → ");
       const gl=c.from.platform?` • Gl. ${c.from.platform}`:"";
-      return `<div><strong>${dep} – ${arr}</strong> (${prods}${gl})</div>`;
+      const prefix=lim>1?`<span style="color:var(--m)">${idx+1}.</span> `:"";
+      return `<div class="conn-item">${prefix}<strong>${dep} – ${arr}</strong> (${prods}${gl})</div>`;
     }).join("");
-  }catch(e){box.textContent="SBB-Abfrage momentan offline.";}
+  }catch(e){box.textContent="Fahrplandaten momentan offline.";}
+}
+
+function syncBufferUi(buf){
+  const vEl=document.getElementById("ov-buf-val");
+  const lEl=document.getElementById("leader-buf-display");
+  const sel=document.getElementById("ov-buf-select");
+  if(vEl)vEl.textContent=`${buf} Min.`;
+  if(lEl)lEl.textContent=`${buf} Min.`;
+  if(sel){
+    let found=false;
+    for(const opt of sel.options){
+      if(parseInt(opt.value,10)===buf){sel.value=opt.value;found=true;break;}
+    }
+    if(!found){
+      const custom=document.createElement("option");
+      custom.value=String(buf);custom.textContent=`${buf} Min. (angepasst)`;
+      sel.appendChild(custom);sel.value=String(buf);
+    }
+  }
 }
 
 function updateOev(t){
@@ -404,7 +533,10 @@ function updateOev(t){
   const startStation=t.Start_OEV||"Läufelfingen";
   const zielStation=t.Ziel_OEV||"Läufelfingen";
   const depTime=t.Abfahrt||"09:11";
-  const estReturnTime=addMinutesToTime(depTime,t.Gehzeit_Min);
+  const buf=getBufferForTour(t);
+  const estReturnTime=addMinutesToTime(depTime,t.Gehzeit_Min,buf);
+
+  syncBufferUi(buf);
 
   document.getElementById("ovtour").textContent=`${t.Datum} – ${t.Titel}`;
   document.getElementById("ov-hin-time").textContent=`Ab ${depTime}`;
@@ -413,17 +545,10 @@ function updateOev(t){
   document.getElementById("ov-rueck-from").textContent=zielStation;
   document.getElementById("ov-price-detail").innerHTML=parseTicketBreakdown(t.Billett_Info);
 
-  fetchSbbConn("Läufelfingen",startStation,depTime,"ov-hin-conn");
-  fetchSbbConn(zielStation,"Läufelfingen",estReturnTime,"ov-rueck-conn");
-}
-
-function openSbb(dir){
-  const t=tours[selIdx]||{};
-  const from=dir==="hin"?"Läufelfingen":(t.Ziel_OEV||"Läufelfingen");
-  const to=dir==="hin"?(t.Start_OEV||"Läufelfingen"):"Läufelfingen";
-  const time=dir==="hin"?(t.Abfahrt||"09:00"):addMinutesToTime(t.Abfahrt,t.Gehzeit_Min);
-  const u=`https://www.sbb.ch/de?stops=${encodeURIComponent(JSON.stringify([{label:from},{label:to}]))}&time=${encodeURIComponent(time)}`;
-  window.open(u,"_blank","noopener");
+  // Hinfahrt: genau 1 Verbindung ab Läufelfingen zur Startzeit
+  fetchSbbConn("Läufelfingen",startStation,depTime,"ov-hin-conn",1);
+  // Rückfahrt: 3 Verbindungen zur Auswahl ab geschätzter Rückkehrzeit
+  fetchSbbConn(zielStation,"Läufelfingen",estReturnTime,"ov-rueck-conn",3);
 }
 
 async function loadBoard(){
@@ -461,6 +586,7 @@ async function loadWeather(t){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+  loadSavedBuffers();
   if(sGet("wgh_ok")==="1"){unlocked=true;document.getElementById("lsec").classList.remove("hid");}
   applyL();loadCsv();loadBoard();
 });
